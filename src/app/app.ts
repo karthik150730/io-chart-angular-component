@@ -1,12 +1,23 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { ChartComponent, ChartOptions } from './chart/chart';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [ChartComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('io-chart-project');
+
+  chartOptions: ChartOptions = {
+    type: 'pie',   
+    title: 'Sales Report',
+    series: [
+      { name: 'Offline', value: 30, color: 'red' },
+      { name: 'Online', value: 70, color: 'blue' },
+      { name: 'Retail', value: 50, color: 'green' }
+    ]
+  };
+
 }

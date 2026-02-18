@@ -1,0 +1,52 @@
+<div class="chart-container" *ngIf="chartOptions">
+
+  <h2 class="chart-title">{{ chartOptions.title }}</h2>
+
+  <!-- COLUMN -->
+  <div *ngIf="chartOptions.type === 'column'" class="column-chart">
+    <div
+      *ngFor="let item of chartOptions.series"
+      class="bar"
+      [style.height.%]="(item.value / maxValue) * 100"
+      [style.background]="item.color">
+    </div>
+  </div>
+
+  <!-- LINE -->
+  <div *ngIf="chartOptions.type === 'line'" class="line-chart">
+    <svg width="300" height="200">
+      <polyline
+        [attr.points]="getLinePoints()"
+        fill="none"
+        stroke="black"
+        stroke-width="2">
+      </polyline>
+
+      <circle
+        *ngFor="let item of chartOptions.series; let i = index"
+        [attr.cx]="(300/(chartOptions.series.length-1))*i"
+        [attr.cy]="200-(item.value/maxValue)*200"
+        r="4"
+        [attr.fill]="item.color">
+      </circle>
+    </svg>
+  </div>
+
+  <!-- PIE -->
+  <div *ngIf="chartOptions.type === 'pie'" class="pie-chart">
+    <svg width="240" height="240">
+      <ng-container *ngFor="let item of chartOptions.series; let i = index">
+        <path
+          [attr.d]="getPiePath(i)"
+          [attr.fill]="item.color">
+        </path>
+      </ng-container>
+    </svg>
+    <div class="legend">
+    <div *ngFor="let item of chartOptions.series" class="legend-item">
+      <span class="color-box" [style.background]="item.color"></span>
+      {{ item.name }} ({{ item.value }})
+    </div>
+  </div>
+
+</div>
